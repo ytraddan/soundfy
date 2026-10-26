@@ -23,8 +23,8 @@ export default function Logo(props: SVGProps<SVGSVGElement>) {
           y2="21.3714"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFB366" />
-          <stop offset="1" stop-color="#F17900" />
+          <stop stopColor="#FFB366" />
+          <stop offset="1" stopColor="#F17900" />
         </linearGradient>
       </defs>
     </svg>

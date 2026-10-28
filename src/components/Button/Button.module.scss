@@ -1,0 +1,41 @@
+@use '@/styles/variables' as *;
+
+.button {
+  padding: $gap-8 $gap-16;
+  border: 1px solid;
+  border-radius: $radius-sm;
+  background-color: $white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semiBold;
+  font-family: $font-secondary;
+  cursor: pointer;
+  transition:
+    color $transition-fast,
+    border-color $transition-fast;
+
+  &:disabled {
+    color: $neutral-500;
+    border-color: $neutral-500;
+    cursor: default;
+  }
+}
+
+.primary {
+  color: $primary-100;
+  border-color: $primary-100;
+
+  &:hover {
+    color: $primary-200;
+    border-color: $primary-200;
+  }
+}
+
+.secondary {
+  color: $neutral-300;
+  border-color: $neutral-300;
+
+  &:hover {
+    color: $neutral-400;
+    border-color: $neutral-400;
+  }
+}

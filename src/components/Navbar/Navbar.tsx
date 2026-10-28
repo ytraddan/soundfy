@@ -4,13 +4,16 @@ import Logo from '@/components/Logo/Logo';
 import Cross from '@/assets/icons/Cross';
 import Menu from '@/assets/icons/Menu';
 import HomeOutlineIcon from '@/assets/icons/HomeOutline';
+import { NavLink } from 'react-router';
+import { ROUTES } from '@/constants/routes';
+import HomeSolidIcon from '@/assets/icons/HomeSolid';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <aside
-      className={isOpen ? `${styles.open} ${styles.navbar} ` : styles.navbar}
+      className={isOpen ? `${styles.open} ${styles.navbar}` : styles.navbar}
     >
       <div className={styles.header}>
         <Logo variant="header" />
@@ -28,11 +31,21 @@ export default function Navbar() {
       </div>
 
       <nav className={styles.routes}>
-        <span className={styles.title}>Discover</span>
-        <div className={styles.link}>
-          <HomeOutlineIcon />
-          <span>Home</span>
-        </div>
+        <h3 className={styles.title}>Discover</h3>
+        <NavLink
+          to={ROUTES.HOME}
+          onClick={() => setIsOpen(false)}
+          className={({ isActive }) =>
+            isActive ? `${styles.link} ${styles.active}` : styles.link
+          }
+        >
+          {({ isActive }) => (
+            <>
+              {isActive ? <HomeSolidIcon /> : <HomeOutlineIcon />}
+              <span>Home</span>
+            </>
+          )}
+        </NavLink>
       </nav>
     </aside>
   );

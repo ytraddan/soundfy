@@ -1,0 +1,89 @@
+@use '@/styles/variables' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 190px;
+  gap: $gap-16;
+  padding: $gap-12;
+  border: 1px solid $neutral-500;
+  border-radius: $radius-md;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: $primary-100;
+  }
+}
+
+.active {
+  border-color: $primary-100;
+}
+
+.imageWrapper {
+  position: relative;
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: $radius-lg;
+}
+
+.playButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: $gap-12;
+  bottom: $gap-12;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba($black, 0.5);
+  color: $white;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $primary-100;
+  }
+}
+
+.active .playButton {
+  background-color: $primary-100;
+}
+
+.icon {
+  height: 16px;
+  width: 16px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-4;
+}
+
+.title,
+.artist {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.title {
+  font-size: $font-size-md;
+}
+
+.artist {
+  color: $neutral-300;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-light;
+}
+
+.active .artist {
+  font-weight: $font-weight-medium;
+}

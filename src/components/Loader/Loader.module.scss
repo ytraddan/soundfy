@@ -1,0 +1,31 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.loader {
+  width: 89px;
+  height: 100px;
+
+  @include desktop {
+    width: 240px;
+    height: 214px;
+  }
+}
+
+.gradient {
+  background: conic-gradient(
+    from 90deg,
+    rgba(219, 219, 219, 1) 0deg,
+    rgba(255, 255, 255, 0) 360deg
+  );
+  height: 100%;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}

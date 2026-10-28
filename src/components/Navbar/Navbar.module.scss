@@ -1,0 +1,98 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: $gap-24;
+  background-color: $white;
+  box-shadow: 0 4px 20px rgba($black, 0.12);
+  padding: $gap-24;
+
+  @include desktop {
+    position: static;
+    padding: $gap-32 $gap-24;
+    width: 280px;
+  }
+}
+
+.open {
+  height: 100dvh;
+
+  @include desktop {
+    height: auto;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menuButton {
+  display: flex;
+  padding: 0;
+  border: none;
+  background-color: $white;
+  color: $neutral-400;
+  cursor: pointer;
+
+  @include desktop {
+    display: none;
+  }
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+}
+
+.routes {
+  display: none;
+
+  @include desktop {
+    display: flex;
+    flex-direction: column;
+    gap: $gap-20;
+  }
+}
+
+.open .routes {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-20;
+}
+
+.title {
+  color: $neutral-100;
+  font-weight: $font-weight-semiBold;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: $gap-12;
+  padding: $gap-12 $gap-24;
+  border-radius: $radius-sm;
+  color: $neutral-300;
+  font-weight: $font-weight-semiBold;
+  cursor: pointer;
+
+  &:hover {
+    color: $primary-100;
+    background: linear-gradient(
+      to right,
+      rgba($primary-100, 0.2),
+      rgba($primary-200, 0.2)
+    );
+  }
+
+  &.active {
+    color: $white;
+    background: linear-gradient(to right, $primary-100, $primary-200);
+  }
+}

@@ -2,28 +2,31 @@
 @use '@/styles/mixins' as *;
 
 .navbar {
+  grid-area: navbar;
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: $z-navbar;
   display: flex;
   flex-direction: column;
   gap: $gap-24;
   background-color: $white;
-  box-shadow: 0 4px 20px rgba($black, 0.12);
+  box-shadow: $shadow-black;
   padding: $gap-24;
 
   @include desktop {
     position: static;
     padding: $gap-32 $gap-24;
-    width: 280px;
   }
 }
 
 .open {
-  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 
   @include desktop {
-    height: auto;
+    position: static;
   }
 }
 
@@ -51,24 +54,28 @@
   height: 32px;
 }
 
-.routes {
-  display: none;
-
-  @include desktop {
-    display: flex;
-    flex-direction: column;
-    gap: $gap-20;
-  }
-}
-
-.open .routes {
+@mixin open-routes {
   display: flex;
   flex-direction: column;
   gap: $gap-20;
 }
 
+.routes {
+  display: none;
+
+  @include desktop {
+    @include open-routes;
+  }
+}
+
+.open .routes {
+  @include open-routes;
+}
+
 .title {
+  margin: 0;
   color: $neutral-100;
+  font-size: $font-size-md;
   font-weight: $font-weight-semiBold;
 }
 
@@ -80,6 +87,7 @@
   border-radius: $radius-sm;
   color: $neutral-300;
   font-weight: $font-weight-semiBold;
+  text-decoration: none;
   cursor: pointer;
 
   &:hover {

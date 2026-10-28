@@ -2,6 +2,7 @@
 @use '@/styles/mixins' as *;
 
 .footer {
+  grid-area: footer;
   display: flex;
   flex-direction: column;
   gap: $gap-48;
@@ -128,5 +129,7 @@
 }
 
 .brand {
+  margin: $gap-8;
+  text-align: center;
   font-size: $font-size-md;
 }

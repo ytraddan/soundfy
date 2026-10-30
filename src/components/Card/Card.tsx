@@ -1,28 +1,51 @@
 import PauseIcon from '@/assets/icons/Pause';
 import styles from './Card.module.scss';
 import PlayIcon from '@/assets/icons/Play';
+import type { Track } from '@/types/audiusTypes';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { pause, play, playTrack, selectPlayer } from '@/store/playerSlice';
+import fallBackImage from '@/assets/images/background-2.jpg';
 
 interface CardProps {
-  title: string;
-  artist: string;
-  image: string;
-  isActive: boolean;
-  onClick: () => void;
+  variant: 'big' | 'small';
+  track: Track;
 }
 
-export default function Card({
-  title,
-  artist,
-  image,
-  isActive,
-  onClick,
-}: CardProps) {
+export default function Card({ variant, track }: CardProps) {
+  const dispatch = useAppDispatch();
+  const { currentTrack, isPlaying } = useAppSelector(selectPlayer);
+
+  const isActive = currentTrack?.id === track.id;
+
+  function handleClick() {
+    if (isActive && isPlaying) {
+      dispatch(pause());
+    } else if (isActive) {
+      dispatch(play());
+    } else {
+      dispatch(playTrack(track));
+    }
+  }
+
   return (
-    <div className={isActive ? `${styles.card} ${styles.active}` : styles.card}>
+    <div
+      className={`${styles.card} ${styles[variant]} ${isActive ? styles.active : ''}`}
+    >
       <div className={styles.imageWrapper}>
-        <img className={styles.image} src={image} alt={title} />
-        <button className={styles.playButton} onClick={onClick} type="button">
-          {isActive ? (
+        <img
+          className={styles.image}
+          src={track.artwork?.['480x480']}
+          onError={(e) => {
+            e.currentTarget.src = fallBackImage;
+          }}
+          alt=""
+        />
+        <button
+          className={styles.playButton}
+          onClick={handleClick}
+          type="button"
+        >
+          {isActive && isPlaying ? (
             <PauseIcon className={styles.icon} />
           ) : (
             <PlayIcon className={styles.icon} />
@@ -30,8 +53,8 @@ export default function Card({
         </button>
       </div>
       <div className={styles.info}>
-        <span className={styles.title}>{title}</span>
-        <span className={styles.artist}>{artist}</span>
+        <span className={styles.title}>{track.title}</span>
+        <span className={styles.artist}>{track.user.name}</span>
       </div>
     </div>
   );

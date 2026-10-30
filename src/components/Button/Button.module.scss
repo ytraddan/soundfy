@@ -16,7 +16,7 @@
   &:disabled {
     color: $neutral-500;
     border-color: $neutral-500;
-    cursor: default;
+    pointer-events: none;
   }
 }
 

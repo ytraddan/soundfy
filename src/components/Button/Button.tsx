@@ -3,23 +3,21 @@ import styles from './Button.module.scss';
 
 interface ButtonProps {
   children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'disabled';
+  disabled?: boolean;
+  variant?: 'primary' | 'secondary';
   onClick?: () => void;
 }
 
 export default function Button({
   children,
+  disabled = false,
   variant = 'primary',
   onClick,
 }: ButtonProps) {
   return (
     <button
-      className={
-        variant === 'disabled'
-          ? styles.button
-          : `${styles.button} ${styles[variant]} `
-      }
-      disabled={variant === 'disabled'}
+      className={`${styles.button} ${styles[variant]} `}
+      disabled={disabled}
       onClick={onClick}
     >
       {children}

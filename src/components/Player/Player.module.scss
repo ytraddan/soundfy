@@ -1,0 +1,77 @@
+@use '@/styles/mixins' as *;
+@use '@/styles/variables' as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-12;
+}
+
+.songTitle {
+  font-size: $font-size-xl;
+}
+
+.player {
+  padding-inline: $gap-8;
+  max-width: $player-width;
+  border-radius: 100px;
+  box-shadow: none;
+  background-color: $neutral-600;
+}
+
+:global {
+  .rhap_play-pause-button,
+  .rhap_volume-button {
+    color: $black;
+  }
+
+  .rhap_play-pause-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .rhap_time {
+    font-size: $font-size-sm;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rhap_progress-indicator,
+  .rhap_volume-indicator {
+    display: none;
+  }
+
+  .rhap_progress-filled,
+  .rhap_volume-filled {
+    background-color: $neutral-400;
+  }
+
+  .rhap_volume-controls {
+    justify-content: flex-start;
+  }
+
+  @include mobile {
+    .rhap_controls-section {
+      flex-grow: 0;
+    }
+
+    .rhap_volume-bar-area {
+      display: none;
+    }
+  }
+}
+
+.separator {
+  margin: 0 $gap-8;
+  font-size: $font-size-sm;
+}
+
+.play,
+.pause {
+  width: 22px;
+  height: 22px;
+}
+
+.pause {
+  color: $neutral-400;
+}

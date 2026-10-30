@@ -1,0 +1,42 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.recommended {
+  display: flex;
+  gap: $gap-24;
+  list-style: none;
+  overflow-x: auto;
+
+  @include mobile {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.track {
+  flex-basis: $card-width;
+  flex-shrink: 0;
+
+  &:first-child {
+    margin-left: auto;
+  }
+
+  &:last-child {
+    margin-right: auto;
+  }
+}
+
+.status {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error {
+  font-size: $font-size-xl;
+  color: $neutral-300;
+}

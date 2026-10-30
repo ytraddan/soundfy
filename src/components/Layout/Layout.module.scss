@@ -13,7 +13,7 @@
     'footer';
 
   @include desktop {
-    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-columns: $sidebar-width minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
       'navbar banner'
@@ -52,7 +52,7 @@
 
 .main {
   grid-area: main;
-  min-height: 500px;
+  min-height: 400px;
   padding: $gap-24 $gap-16;
   display: flex;
   justify-content: center;
@@ -60,5 +60,6 @@
 
   @include desktop {
     padding: $gap-32 $gap-24;
+    min-height: auto;
   }
 }

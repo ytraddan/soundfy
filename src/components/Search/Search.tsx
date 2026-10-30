@@ -3,13 +3,13 @@ import CrossIcon from '@/assets/icons/Cross';
 import styles from './Seach.module.scss';
 
 interface SearchProps {
-  value: string;
-  onChange: (value: string) => void;
+  query: string;
+  onChange: (query: string) => void;
   placeholder?: string;
 }
 
 export default function Search({
-  value,
+  query,
   onChange,
   placeholder = 'Search',
 }: SearchProps) {
@@ -20,10 +20,10 @@ export default function Search({
         type="text"
         className={styles.input}
         placeholder={placeholder}
-        value={value}
+        value={query}
         onChange={(e) => onChange(e.target.value)}
       />
-      {value && (
+      {query && (
         <button
           className={styles.clear}
           onClick={() => onChange('')}

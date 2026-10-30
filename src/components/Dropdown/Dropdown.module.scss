@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-width: 150px;
+  min-width: $dropdown-width;
   padding: $gap-8 $gap-12;
   border: none;
   border-radius: $radius-md;
@@ -38,7 +38,7 @@
   position: absolute;
   top: $gap-40;
   left: 0;
-  z-index: $z-dropdown;
+  z-index: $dropdown-z;
   margin: 0;
   padding: $gap-4 0;
   width: 100%;

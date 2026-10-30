@@ -5,7 +5,7 @@
   grid-area: navbar;
   position: sticky;
   top: 0;
-  z-index: $z-navbar;
+  z-index: $navbar-z;
   display: flex;
   flex-direction: column;
   gap: $gap-24;

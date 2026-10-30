@@ -3,7 +3,7 @@
 .card {
   display: flex;
   flex-direction: column;
-  width: 190px;
+  max-width: $card-width;
   gap: $gap-16;
   padding: $gap-12;
   border: 1px solid $neutral-500;
@@ -21,13 +21,23 @@
 
 .imageWrapper {
   position: relative;
+  background-color: $neutral-500;
+  border-radius: $radius-lg;
+  overflow: hidden;
 }
 
 .image {
   width: 100%;
-  aspect-ratio: 1/1;
+  height: 100%;
   object-fit: cover;
-  border-radius: $radius-lg;
+}
+
+.big .imageWrapper {
+  aspect-ratio: 1/1;
+}
+
+.small .imageWrapper {
+  aspect-ratio: 16/9;
 }
 
 .playButton {

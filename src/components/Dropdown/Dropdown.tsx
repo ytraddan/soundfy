@@ -3,18 +3,19 @@ import styles from './Dropdown.module.scss';
 import ChevronDown from '@/assets/icons/ChevronDown';
 import ChevronUp from '@/assets/icons/ChevronUp';
 
-interface DropdownProps {
-  options: string[];
-  value: string;
-  onChange: (value: string) => void;
+interface DropdownProps<T extends readonly string[]> {
+  options: T;
+  activeOption: T[number];
   placeholder?: string;
+  onChange: (activeOption: T[number]) => void;
 }
-export default function Dropdown({
+
+export default function Dropdown<T extends readonly string[]>({
   options,
-  value,
+  activeOption,
   onChange,
   placeholder = 'Select Item',
-}: DropdownProps) {
+}: DropdownProps<T>) {
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -41,7 +42,7 @@ export default function Dropdown({
         onClick={() => setIsOpen((isOpen) => !isOpen)}
         type="button"
       >
-        <span>{isOpen ? placeholder : value}</span>
+        <span>{isOpen ? placeholder : activeOption}</span>
         {isOpen ? (
           <ChevronUp className={styles.icon} />
         ) : (

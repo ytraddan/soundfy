@@ -39,6 +39,7 @@ export default function Dropdown<T extends readonly string[]>({
     <div className={styles.dropdown} ref={ref}>
       <button
         className={isOpen ? `${styles.isOpen} ${styles.title}` : styles.title}
+        aria-label={isOpen ? 'Close dropdown' : 'Open dropdown'}
         onClick={() => setIsOpen((isOpen) => !isOpen)}
         type="button"
       >

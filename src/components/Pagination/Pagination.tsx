@@ -17,7 +17,7 @@ export default function Pagination({ page, count, onChange }: PaginationProps) {
   }
 
   return (
-    <div className={styles.pagination}>
+    <nav className={styles.pagination} aria-label="Search pagination">
       <Button
         variant="primary"
         disabled={isFirst}
@@ -32,6 +32,6 @@ export default function Pagination({ page, count, onChange }: PaginationProps) {
       >
         Next
       </Button>
-    </div>
+    </nav>
   );
 }

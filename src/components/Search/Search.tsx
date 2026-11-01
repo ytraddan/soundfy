@@ -18,6 +18,7 @@ export default function Search({
       <SearchIcon className={styles.icon} />
       <input
         type="text"
+        aria-label={placeholder}
         className={styles.input}
         placeholder={placeholder}
         value={query}
@@ -26,6 +27,7 @@ export default function Search({
       {query && (
         <button
           className={styles.clear}
+          aria-label="Clear Search"
           onClick={() => onChange('')}
           type="button"
         >

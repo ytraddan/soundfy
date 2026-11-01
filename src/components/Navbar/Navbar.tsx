@@ -19,6 +19,7 @@ export default function Navbar() {
         <Logo variant="header" />
         <button
           className={styles.menuButton}
+          aria-label={isOpen ? 'Close main navigation' : 'Open main navigation'}
           onClick={() => setIsOpen(!isOpen)}
           type="button"
         >

@@ -43,13 +43,13 @@ export default function Footer() {
       <div className={styles.bottomWrapper}>
         <div className={styles.contacts}>
           <span>Contact us</span>
-          <a className={styles.contact} href="">
+          <a className={styles.contact} aria-label="LinkedIn" href="">
             <LinkedInIcon className={styles.icon} />
           </a>
-          <a className={styles.contact} href="">
+          <a className={styles.contact} aria-label="Instagram" href="">
             <InstagramIcon className={styles.icon} />
           </a>
-          <a className={styles.contact} href="">
+          <a className={styles.contact} aria-label="Youtube" href="">
             <YoutubeIcon className={styles.icon} />
           </a>
         </div>

@@ -19,6 +19,7 @@ export default function Navbar() {
         <Logo variant="header" />
         <button
           className={styles.menuButton}
+          aria-label={isOpen ? 'Close main navigation' : 'Open main navigation'}
           onClick={() => setIsOpen(!isOpen)}
           type="button"
         >
@@ -30,8 +31,8 @@ export default function Navbar() {
         </button>
       </div>
 
-      <nav className={styles.routes}>
-        <h3 className={styles.title}>Discover</h3>
+      <nav className={styles.routes} aria-label="Main">
+        <span className={styles.title}>Discover</span>
         <NavLink
           to={ROUTES.HOME}
           onClick={() => setIsOpen(false)}

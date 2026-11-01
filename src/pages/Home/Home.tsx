@@ -18,6 +18,9 @@ export default function Home() {
   const [genre, setGenre] = useState<Genre>('All');
   const [tracks, isLoading, error] = useSearchTracks(query, page, sort, genre);
 
+  const trackCount = tracks.length;
+  const isNoTracks = !isLoading && !error && trackCount === 0;
+
   return (
     <div className={styles.home}>
       <Search
@@ -60,8 +63,8 @@ export default function Home() {
         <Player />
       </section>
 
-      <section className={styles.resultsWrapper}>
-        <h3 className={styles.title}>Search results</h3>
+      <section className={styles.resultsSection}>
+        <h2 className={styles.title}>Search results</h2>
         <div className={styles.results}>
           {isLoading && (
             <div className={styles.loader}>
@@ -70,27 +73,28 @@ export default function Home() {
             </div>
           )}
           {error && <p className={styles.error}>{error.message}</p>}
-          {tracks.length !== 0 && (
-            <>
-              <ul className={styles.trackList}>
-                {tracks.map((track) => (
-                  <li key={track.id}>
-                    <Card variant="small" track={track} />
-                  </li>
-                ))}
-              </ul>
-              <Pagination
-                page={page}
-                onChange={setPage}
-                count={tracks.length}
-              />
-            </>
+          {isNoTracks && (
+            <p className={styles.error}>
+              {page === 1 ? 'Not Found' : 'Page is empty'}
+            </p>
+          )}
+          {trackCount !== 0 && (
+            <ul className={styles.trackList}>
+              {tracks.map((track) => (
+                <li key={track.id}>
+                  <Card variant="small" track={track} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {!isLoading && (
+            <Pagination page={page} onChange={setPage} count={trackCount} />
           )}
         </div>
       </section>
 
-      <section className={styles.recommended}>
-        <h3 className={styles.title}>Recommended</h3>
+      <section className={styles.recommendedSection}>
+        <h2 className={styles.title}>Recommended</h2>
         <Recommended />
       </section>
     </div>

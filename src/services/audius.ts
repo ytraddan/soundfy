@@ -13,7 +13,6 @@ import axios from 'axios';
 
 const audius = axios.create({
   baseURL: AUDIUS_URL,
-  timeout: 10000,
 });
 
 const cache: Map<string, Track[]> = new Map();

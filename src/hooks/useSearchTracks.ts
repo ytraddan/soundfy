@@ -15,6 +15,9 @@ export default function useSearchTracks(
   const debouncedQuery = useDebounce(query, 300);
 
   useEffect(() => {
+    if (query !== debouncedQuery) return;
+    let ignore = false;
+
     async function getTracks() {
       setIsLoading(true);
       setError(null);
@@ -27,23 +30,28 @@ export default function useSearchTracks(
           sort,
           genre,
         );
-        if (tracks.length === 0) {
-          throw new Error('Not Found');
-        }
+        if (ignore) return;
+
         setTracks(tracks);
       } catch (e) {
+        if (ignore) return;
+
         if (e instanceof Error) {
           setError(e);
         } else {
           setError(new Error('Error while searching for tracks'));
         }
       } finally {
-        setIsLoading(false);
+        if (!ignore) setIsLoading(false);
       }
     }
 
     getTracks();
-  }, [debouncedQuery, page, sort, genre]);
+
+    return () => {
+      ignore = true;
+    };
+  }, [debouncedQuery, page, sort, genre, query]);
 
   return [tracks, isLoading, error] as const;
 }

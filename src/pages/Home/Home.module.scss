@@ -40,12 +40,12 @@
   align-items: center;
 }
 
-.resultsWrapper {
+.resultsSection {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: $gap-16;
-  min-height: 500px;
+  min-height: $search-results-height;
 }
 
 .title {
@@ -88,14 +88,12 @@
 }
 
 .error {
-  text-align: center;
-  font-size: $font-size-xl;
-  color: $neutral-300;
+  @include error-message;
 }
 
-.recommended {
+.recommendedSection {
   display: flex;
   flex-direction: column;
   gap: $gap-16;
-  min-height: 310px;
+  min-height: $recommended-height;
 }

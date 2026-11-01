@@ -16,9 +16,10 @@ export default function Card({ variant, track }: CardProps) {
   const { currentTrack, isPlaying } = useAppSelector(selectPlayer);
 
   const isActive = currentTrack?.id === track.id;
+  const isCardPlaying = isActive && isPlaying;
 
   function handleClick() {
-    if (isActive && isPlaying) {
+    if (isCardPlaying) {
       dispatch(pause());
     } else if (isActive) {
       dispatch(play());
@@ -42,10 +43,11 @@ export default function Card({ variant, track }: CardProps) {
         />
         <button
           className={styles.playButton}
+          aria-label={isCardPlaying ? 'Pause' : 'Play'}
           onClick={handleClick}
           type="button"
         >
-          {isActive && isPlaying ? (
+          {isCardPlaying ? (
             <PauseIcon className={styles.icon} />
           ) : (
             <PlayIcon className={styles.icon} />
@@ -53,7 +55,7 @@ export default function Card({ variant, track }: CardProps) {
         </button>
       </div>
       <div className={styles.info}>
-        <span className={styles.title}>{track.title}</span>
+        <h3 className={styles.title}>{track.title}</h3>
         <span className={styles.artist}>{track.user.name}</span>
       </div>
     </div>

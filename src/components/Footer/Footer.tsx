@@ -22,7 +22,7 @@ export default function Footer() {
             From soothing melodies to electrifying beats.
           </p>
         </div>
-        <div className={styles.colums}>
+        <nav className={styles.colums} aria-label="Footer">
           {colums.map((colum) => (
             <div key={colum.title} className={styles.colum}>
               <span className={styles.title}> {colum.title}</span>
@@ -37,19 +37,19 @@ export default function Footer() {
               </ul>
             </div>
           ))}
-        </div>
+        </nav>
       </div>
 
       <div className={styles.bottomWrapper}>
         <div className={styles.contacts}>
           <span>Contact us</span>
-          <a className={styles.contact} href="">
+          <a className={styles.contact} aria-label="LinkedIn" href="">
             <LinkedInIcon className={styles.icon} />
           </a>
-          <a className={styles.contact} href="">
+          <a className={styles.contact} aria-label="Instagram" href="">
             <InstagramIcon className={styles.icon} />
           </a>
-          <a className={styles.contact} href="">
+          <a className={styles.contact} aria-label="Youtube" href="">
             <YoutubeIcon className={styles.icon} />
           </a>
         </div>

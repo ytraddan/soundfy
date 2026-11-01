@@ -60,7 +60,7 @@ export default function Home() {
         <Player />
       </section>
 
-      <section className={styles.resultsWrapper}>
+      <section className={styles.resultsSection}>
         <h2 className={styles.title}>Search results</h2>
         <div className={styles.results}>
           {isLoading && (
@@ -89,7 +89,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.recommended}>
+      <section className={styles.recommendedSection}>
         <h2 className={styles.title}>Recommended</h2>
         <Recommended />
       </section>

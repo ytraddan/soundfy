@@ -52,7 +52,7 @@
 
 .main {
   grid-area: main;
-  min-height: 400px;
+  min-height: $content-height;
   padding: $gap-24 $gap-16;
   display: flex;
   justify-content: center;

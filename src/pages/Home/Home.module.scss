@@ -45,7 +45,7 @@
   flex-direction: column;
   align-items: center;
   gap: $gap-16;
-  min-height: 500px;
+  min-height: $search-results-height;
 }
 
 .title {
@@ -97,5 +97,5 @@
   display: flex;
   flex-direction: column;
   gap: $gap-16;
-  min-height: 310px;
+  min-height: $recommended-height;
 }

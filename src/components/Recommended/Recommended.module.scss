@@ -37,6 +37,5 @@
 }
 
 .error {
-  font-size: $font-size-xl;
-  color: $neutral-300;
+  @include error-message;
 }

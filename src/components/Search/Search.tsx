@@ -1,6 +1,6 @@
 import SearchIcon from '@/assets/icons/Search';
 import CrossIcon from '@/assets/icons/Cross';
-import styles from './Seach.module.scss';
+import styles from './Search.module.scss';
 
 interface SearchProps {
   query: string;

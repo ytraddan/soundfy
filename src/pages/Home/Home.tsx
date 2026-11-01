@@ -18,6 +18,9 @@ export default function Home() {
   const [genre, setGenre] = useState<Genre>('All');
   const [tracks, isLoading, error] = useSearchTracks(query, page, sort, genre);
 
+  const trackCount = tracks.length;
+  const isNoTracks = !isLoading && !error && trackCount === 0;
+
   return (
     <div className={styles.home}>
       <Search
@@ -70,21 +73,22 @@ export default function Home() {
             </div>
           )}
           {error && <p className={styles.error}>{error.message}</p>}
-          {tracks.length !== 0 && (
-            <>
-              <ul className={styles.trackList}>
-                {tracks.map((track) => (
-                  <li key={track.id}>
-                    <Card variant="small" track={track} />
-                  </li>
-                ))}
-              </ul>
-              <Pagination
-                page={page}
-                onChange={setPage}
-                count={tracks.length}
-              />
-            </>
+          {isNoTracks && (
+            <p className={styles.error}>
+              {page === 1 ? 'Not Found' : 'Page is empty'}
+            </p>
+          )}
+          {trackCount !== 0 && (
+            <ul className={styles.trackList}>
+              {tracks.map((track) => (
+                <li key={track.id}>
+                  <Card variant="small" track={track} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {!isLoading && (
+            <Pagination page={page} onChange={setPage} count={trackCount} />
           )}
         </div>
       </section>

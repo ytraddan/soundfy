@@ -1,0 +1,65 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.layout {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    'navbar'
+    'banner'
+    'main'
+    'footer';
+
+  @include desktop {
+    grid-template-columns: $sidebar-width minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'navbar banner'
+      'navbar main'
+      'footer footer';
+  }
+}
+
+.banner {
+  grid-area: banner;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  padding: $gap-48;
+  background-image:
+    linear-gradient(to right, rgba($primary-100, 0.7), rgba($purple, 0.7)),
+    url('@/assets/images/background-1-sm.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.8;
+
+  @include desktop {
+    justify-content: flex-start;
+    background-image:
+      linear-gradient(to right, rgba($primary-100, 0.7), rgba($purple, 0.7)),
+      url('@/assets/images/background-1-lg.png');
+  }
+}
+
+.title {
+  color: rgba($white, 0.7);
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-semiBold;
+}
+
+.main {
+  grid-area: main;
+  min-height: $content-height;
+  padding: $gap-24 $gap-16;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  @include desktop {
+    padding: $gap-32 $gap-24;
+    min-height: auto;
+  }
+}

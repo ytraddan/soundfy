@@ -1,0 +1,29 @@
+@use '@/styles/variables' as *;
+
+@mixin desktop {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: 1023px) {
+    @content;
+  }
+}
+
+@mixin error-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+
+  @include desktop {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-semiBold;
+  }
+}
+
+@mixin error-message {
+  text-align: center;
+  font-size: $font-size-xl;
+  color: $neutral-300;
+}

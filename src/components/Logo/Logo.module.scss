@@ -1,0 +1,47 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $gap-8;
+  font-weight: $font-weight-semiBold;
+  letter-spacing: 0.08em;
+}
+
+.highlighted {
+  color: $primary-300;
+}
+
+.header {
+  color: $primary-100;
+  font-size: $font-size-md;
+
+  .icon {
+    height: 26px;
+    width: auto;
+  }
+
+  @include desktop {
+    font-size: $font-size-xl;
+
+    .icon {
+      height: 35px;
+    }
+  }
+}
+
+.footer {
+  color: $white;
+  font-size: $font-size-xl;
+
+  .icon {
+    height: 35px;
+    width: auto;
+  }
+
+  path {
+    fill: white;
+  }
+}

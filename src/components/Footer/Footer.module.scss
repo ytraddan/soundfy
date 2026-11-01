@@ -1,0 +1,135 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.footer {
+  grid-area: footer;
+  display: flex;
+  flex-direction: column;
+  gap: $gap-48;
+  padding: $gap-24 $gap-16;
+  background: linear-gradient(to right, $primary-100, $primary-200);
+  color: $white;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-light;
+
+  @include desktop {
+    padding: $gap-24 $gap-48;
+  }
+}
+
+.topWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $gap-48;
+  text-align: center;
+
+  @include desktop {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $gap-28;
+  max-width: 240px;
+
+  @include desktop {
+    align-items: flex-start;
+    gap: $gap-32;
+  }
+}
+
+.info {
+  margin: 0;
+  font-size: $font-size-md;
+}
+
+.colums {
+  display: grid;
+  gap: $gap-24;
+
+  @include desktop {
+    grid-template-columns: repeat(4, minmax(0, 180px));
+  }
+}
+
+.colum {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-12;
+
+  @include desktop {
+    gap: $gap-28;
+  }
+}
+
+.title {
+  font-weight: $font-weight-semiBold;
+}
+
+.links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: $gap-16;
+  margin: 0;
+  padding: 0;
+}
+
+.link {
+  text-decoration: none;
+  color: $white;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.bottomWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $gap-24;
+
+  @include desktop {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.contacts {
+  display: flex;
+  align-items: center;
+  gap: $gap-8;
+
+  @include desktop {
+    order: 1;
+  }
+}
+
+.contact {
+  display: flex;
+  color: $white;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $primary-100;
+  }
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}
+
+.brand {
+  margin: $gap-8;
+  text-align: center;
+  font-size: $font-size-md;
+}

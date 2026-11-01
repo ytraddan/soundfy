@@ -1,0 +1,66 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: $dropdown-width;
+  padding: $gap-8 $gap-12;
+  border: none;
+  border-radius: $radius-md;
+  background-color: $white;
+  box-shadow: $shadow-primary;
+  font-family: $font-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: box-shadow $transition-fast;
+}
+
+.isOpen {
+  box-shadow: $shadow-yellow;
+}
+
+.icon {
+  height: 20px;
+  width: 20px;
+  color: $neutral-200;
+}
+
+.list {
+  list-style: none;
+  position: absolute;
+  top: $gap-40;
+  left: 0;
+  z-index: $dropdown-z;
+  margin: 0;
+  padding: $gap-4 0;
+  width: 100%;
+  background-color: $white;
+  border-radius: $radius-md;
+  box-shadow: $shadow-yellow;
+}
+
+.option {
+  width: 100%;
+  padding: $gap-8 $gap-12;
+  border: none;
+  background-color: $white;
+  border-radius: $radius-md;
+  font-weight: $font-weight-light;
+  font-family: $font-primary;
+  font-size: $font-size-sm;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $neutral-600;
+  }
+}

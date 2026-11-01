@@ -1,0 +1,106 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.navbar {
+  grid-area: navbar;
+  position: sticky;
+  top: 0;
+  z-index: $navbar-z;
+  display: flex;
+  flex-direction: column;
+  gap: $gap-24;
+  background-color: $white;
+  box-shadow: $shadow-black;
+  padding: $gap-24;
+
+  @include desktop {
+    position: static;
+    padding: $gap-32 $gap-24;
+  }
+}
+
+.open {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  @include desktop {
+    position: static;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menuButton {
+  display: flex;
+  padding: 0;
+  border: none;
+  background-color: $white;
+  color: $neutral-400;
+  cursor: pointer;
+
+  @include desktop {
+    display: none;
+  }
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+}
+
+@mixin open-routes {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-20;
+}
+
+.routes {
+  display: none;
+
+  @include desktop {
+    @include open-routes;
+  }
+}
+
+.open .routes {
+  @include open-routes;
+}
+
+.title {
+  margin: 0;
+  color: $neutral-100;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semiBold;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: $gap-12;
+  padding: $gap-12 $gap-24;
+  border-radius: $radius-sm;
+  color: $neutral-300;
+  font-weight: $font-weight-semiBold;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    color: $primary-100;
+    background: linear-gradient(
+      to right,
+      rgba($primary-100, 0.2),
+      rgba($primary-200, 0.2)
+    );
+  }
+
+  &.active {
+    color: $white;
+    background: linear-gradient(to right, $primary-100, $primary-200);
+  }
+}

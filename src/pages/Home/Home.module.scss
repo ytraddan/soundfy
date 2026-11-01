@@ -1,0 +1,99 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-24;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.playerSection {
+  display: flex;
+  flex-direction: column;
+  padding: $gap-24;
+  gap: $gap-24;
+  border-radius: $radius-lg;
+  background-image: url('@/assets/images/background-2.jpg');
+  background-size: cover;
+  background-position: center;
+  background-color: rgba($white, 0.75);
+  background-blend-mode: lighten;
+}
+
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap-16;
+  font-weight: $font-weight-light;
+  color: $neutral-200;
+
+  @include desktop {
+    align-self: flex-end;
+  }
+}
+
+.dropdown {
+  display: flex;
+  gap: $gap-16;
+  align-items: center;
+}
+
+.resultsSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $gap-16;
+  min-height: $search-results-height;
+}
+
+.title {
+  align-self: flex-start;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $gap-24;
+  flex-grow: 1;
+
+  @include desktop {
+    align-items: flex-end;
+  }
+}
+
+.trackList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, $card-width));
+  gap: $gap-24;
+  list-style-type: none;
+
+  @include desktop {
+    grid-template-columns: repeat(4, minmax(0, $card-width));
+  }
+}
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $gap-24;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-light;
+}
+
+.error {
+  @include error-message;
+}
+
+.recommendedSection {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-16;
+  min-height: $recommended-height;
+}

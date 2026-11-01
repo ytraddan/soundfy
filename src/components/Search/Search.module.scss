@@ -1,0 +1,58 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: $gap-12;
+  padding: $gap-12 $gap-16;
+  border: 1px solid $neutral-500;
+  border-radius: $radius-lg;
+  color: $neutral-400;
+  transition: border-color $transition-fast;
+
+  &:focus-within {
+    border-color: $neutral-300;
+    color: $neutral-300;
+  }
+}
+
+.icon {
+  height: 24px;
+  width: 24px;
+  flex-shrink: 0;
+  transition: color $transition-fast;
+}
+
+.input {
+  flex-grow: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  color: $neutral-100;
+  font-family: $font-primary;
+  font-weight: $font-weight-light;
+  font-size: $font-size-sm;
+
+  &::placeholder {
+    color: $neutral-400;
+    font-weight: $font-weight-light;
+  }
+
+  @include desktop {
+    font-size: $font-size-md;
+  }
+}
+
+.clear {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+  color: $neutral-400;
+  cursor: pointer;
+
+  &:hover {
+    color: $neutral-300;
+  }
+}

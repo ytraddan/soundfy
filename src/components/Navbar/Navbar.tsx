@@ -30,8 +30,8 @@ export default function Navbar() {
         </button>
       </div>
 
-      <nav className={styles.routes}>
-        <h3 className={styles.title}>Discover</h3>
+      <nav className={styles.routes} aria-label="Main">
+        <span className={styles.title}>Discover</span>
         <NavLink
           to={ROUTES.HOME}
           onClick={() => setIsOpen(false)}

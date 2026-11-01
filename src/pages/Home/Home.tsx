@@ -61,7 +61,7 @@ export default function Home() {
       </section>
 
       <section className={styles.resultsWrapper}>
-        <h3 className={styles.title}>Search results</h3>
+        <h2 className={styles.title}>Search results</h2>
         <div className={styles.results}>
           {isLoading && (
             <div className={styles.loader}>
@@ -90,7 +90,7 @@ export default function Home() {
       </section>
 
       <section className={styles.recommended}>
-        <h3 className={styles.title}>Recommended</h3>
+        <h2 className={styles.title}>Recommended</h2>
         <Recommended />
       </section>
     </div>

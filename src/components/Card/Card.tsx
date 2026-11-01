@@ -53,7 +53,7 @@ export default function Card({ variant, track }: CardProps) {
         </button>
       </div>
       <div className={styles.info}>
-        <span className={styles.title}>{track.title}</span>
+        <h3 className={styles.title}>{track.title}</h3>
         <span className={styles.artist}>{track.user.name}</span>
       </div>
     </div>

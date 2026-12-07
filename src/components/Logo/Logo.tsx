@@ -10,7 +10,7 @@ export default function Logo({ variant }: LogoProps) {
     <div className={`${styles.logo} ${styles[variant]}`}>
       <LogoIcon className={styles.icon} />
       <span>
-        Modsen
+        Sound
         <span className={styles.highlighted}>fy</span>
       </span>
     </div>

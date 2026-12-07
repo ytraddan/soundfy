@@ -1,73 +1,70 @@
-# React + TypeScript + Vite
+# Soundfy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive single-page application for searching and listening to music, built with React. Search for tracks, sort and filter results and play music with a player that remembers your last played track and volume.
 
-Currently, two official plugins are available:
+**Live demo:** https://soundfy-s84.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Live search by title, artist or album with a 300 ms debounce
+- Pagination with prev / next buttons
+- Sorting by popular or recent
+- Genre filter: Pop, Rock, Alternative, Hip-Hop/Rap, Electronic, Classical, Jazz, Lo-Fi
+- Audio player that remembers last track and volume using local storage
+- Recommended section with 5 random tracks
+- Caching for same search requests
+- Error boundary for unexpected errors and not found page
+- Responsive layout: burger menu on mobile, sidebar on desktop
+- Fallbacks for missing track covers
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+React 19 · TypeScript · Redux Toolkit · React Router · Vite · Axios · SCSS Modules · react-h5-audio-player · Audius API · Husky · Lint-staged · Commitlint
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Development
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+This project uses Gitflow branching model with branches: **main**, **dev**, **feature/** and **release/**. Husky runs lint-staged (ESLint + Prettier) before each commit and commitlint to check the commit message. Commits follow Conventional Commits
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+### Prerequisites
+
+- Node.js 22+
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/ytraddan/soundfy.git
+cd soundfy
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Development server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+```bash
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+### Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project Structure
+
+```
+assets/          # Icons and images
+components/      # Reusable UI components
+constants/       # API config, routes, localStorage keys
+hooks/           # Custom hooks
+pages/           # Home and NotFound pages
+routes/          # Router configuration
+services/        # Audius API requests
+store/           # Redux store, player slice
+styles/          # Global styles, variables and mixins
+types/           # TypeScript types
+utils/           # Helper functions
 ```

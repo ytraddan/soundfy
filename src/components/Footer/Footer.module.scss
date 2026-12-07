@@ -1,10 +1,9 @@
-@use '@/styles/variables' as *;
-@use '@/styles/mixins' as *;
-
 .footer {
   grid-area: footer;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: $gap-48;
   padding: $gap-24 $gap-16;
   background: linear-gradient(to right, $primary-100, $primary-200);
@@ -14,19 +13,7 @@
 
   @include desktop {
     padding: $gap-24 $gap-48;
-  }
-}
-
-.topWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $gap-48;
-  text-align: center;
-
-  @include desktop {
     flex-direction: row;
-    align-items: center;
     justify-content: space-between;
     text-align: left;
   }
@@ -89,47 +76,4 @@
   &:hover {
     text-decoration: underline;
   }
-}
-
-.bottomWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $gap-24;
-
-  @include desktop {
-    flex-direction: row;
-    justify-content: space-between;
-  }
-}
-
-.contacts {
-  display: flex;
-  align-items: center;
-  gap: $gap-8;
-
-  @include desktop {
-    order: 1;
-  }
-}
-
-.contact {
-  display: flex;
-  color: $white;
-  transition: color $transition-fast;
-
-  &:hover {
-    color: $primary-100;
-  }
-}
-
-.icon {
-  width: 24px;
-  height: 24px;
-}
-
-.brand {
-  margin: $gap-8;
-  text-align: center;
-  font-size: $font-size-md;
 }
